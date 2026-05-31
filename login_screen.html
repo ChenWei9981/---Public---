@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login Screen</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #e5e7eb;
+      color: #111827;
+      font-family: Arial, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    .panel {
+      width: 340px;
+      background: #ffffff;
+      border: 2px solid #111827;
+      padding: 28px;
+      box-shadow: 0 14px 34px rgba(17, 24, 39, 0.18);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      color: #4b5563;
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      height: 42px;
+      margin-bottom: 14px;
+      padding: 0 12px;
+      border: 2px solid #9ca3af;
+      background: #ffffff;
+      color: #111827;
+      font-size: 16px;
+    }
+
+    input:focus {
+      outline: 3px solid #93c5fd;
+      border-color: #2563eb;
+    }
+
+    .show-password {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .show-password input {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+    }
+
+    button {
+      width: 100%;
+      height: 44px;
+      border: 0;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .hint {
+      margin: 14px 0 0;
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    .message {
+      min-height: 42px;
+      margin-top: 16px;
+      padding: 10px 12px;
+      border: 2px solid transparent;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .message.success {
+      border-color: #15803d;
+      background: #dcfce7;
+      color: #14532d;
+    }
+
+    .message.error {
+      border-color: #b91c1c;
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <h1>登入系統</h1>
+    <p class="subtitle">請輸入帳號與密碼</p>
+
+    <form id="login-form">
+      <label for="username">帳號</label>
+      <input id="username" name="username" autocomplete="username" autofocus>
+
+      <label for="password">密碼</label>
+      <input id="password" name="password" type="password" autocomplete="current-password">
+
+      <label class="show-password">
+        <input id="show-password" type="checkbox">
+        顯示密碼
+      </label>
+
+      <button type="submit">登入</button>
+    </form>
+
+    <p class="hint">測試帳號：admin / 密碼：1234</p>
+    <div id="message" class="message" aria-live="polite"></div>
+  </main>
+
+  <script>
+    const usernameInput = document.querySelector("#username");
+    const passwordInput = document.querySelector("#password");
+    const showPassword = document.querySelector("#show-password");
+    const message = document.querySelector("#message");
+    const form = document.querySelector("#login-form");
+
+    showPassword.addEventListener("change", () => {
+      passwordInput.type = showPassword.checked ? "text" : "password";
+      passwordInput.focus();
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (username === "admin" && password === "1234") {
+        message.className = "message success";
+        message.textContent = `登入成功，歡迎 ${username}！`;
+      } else {
+        message.className = "message error";
+        message.textContent = "登入失敗：帳號或密碼錯誤";
+      }
+    });
+  </script>
+</body>
+</html>
